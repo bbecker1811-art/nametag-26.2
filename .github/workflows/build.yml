@@ -1,0 +1,26 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dateien einsortieren
+        run: |
+          mkdir -p src/main/java/de/buntername/mixin src/main/resources/assets/buntername/lang
+          mv BunterName.java TagConfig.java TagScreen.java TagStyler.java src/main/java/de/buntername/
+          mv EntityRendererMixin.java LivingEntityRendererMixin.java src/main/java/de/buntername/mixin/
+          mv fabric.mod.json buntername.mixins.json src/main/resources/
+          mv de_de.json en_us.json src/main/resources/assets/buntername/lang/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.5.1
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buntername-26.2
+          path: build/libs/*.jar
