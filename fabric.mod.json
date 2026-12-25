@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "buntername",
+  "version": "1.0.0",
+  "name": "BunterName",
+  "description": "Eigenes Nametag mit Farben, Formen und Animationen",
+  "environment": "client",
+  "entrypoints": { "client": ["de.buntername.BunterName"] },
+  "mixins": ["buntername.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

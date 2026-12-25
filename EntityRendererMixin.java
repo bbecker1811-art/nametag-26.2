@@ -1,0 +1,23 @@
+package de.buntername.mixin;
+
+import de.buntername.TagConfig;
+import de.buntername.TagStyler;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.world.entity.Entity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(EntityRenderer.class)
+public class EntityRendererMixin {
+    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;F)V",
+            at = @At("TAIL"))
+    private void buntername$styleTag(Entity entity, EntityRenderState state, float partialTick, CallbackInfo ci) {
+        if (TagConfig.INSTANCE.enabled && entity == Minecraft.getInstance().player && state.nameTag != null) {
+            state.nameTag = TagStyler.style(entity.getName().getString());
+        }
+    }
+}

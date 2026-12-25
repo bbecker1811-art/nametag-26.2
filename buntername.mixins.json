@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "de.buntername.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["EntityRendererMixin", "LivingEntityRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
